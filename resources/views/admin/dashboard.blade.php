@@ -3,6 +3,13 @@
 @section('page-title', '仪表盘')
 
 @section('content')
+<!-- 返回首页按钮 -->
+<div class="d-flex justify-content-end mb-3">
+    <a href="{{ url('/') }}" class="btn btn-outline-primary btn-sm">
+        <i class="bi bi-house-door me-1"></i>返回首页
+    </a>
+</div>
+
 <!-- 统计卡片 -->
 <div class="row g-3 mb-4">
     <div class="col-sm-6 col-xl-3">

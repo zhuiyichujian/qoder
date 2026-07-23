@@ -55,19 +55,25 @@
             display: flex; align-items: center; justify-content: center;
             color: #fff; font-size: .85rem;
         }
-        .nav-links { display: flex; align-items: center; gap: 1.5rem; }
-        .nav-link {
-            font-size: .875rem; font-weight: 500; color: var(--text-muted);
-            transition: color .15s;
-        }
-        .nav-link:hover, .nav-link.active { color: var(--primary); }
-        .nav-admin-btn {
+        .nav-links { display: flex; align-items: center; gap: .6rem; }
+        .nav-btn {
+            display: inline-flex; align-items: center; gap: .35rem;
             font-size: .8rem; font-weight: 600;
-            background: var(--primary); color: #fff;
-            padding: .4rem 1rem; border-radius: 6px;
-            transition: opacity .15s;
+            padding: .4rem 1rem; border-radius: 8px;
+            border: 1px solid rgba(99,102,241,.2);
+            background: rgba(99,102,241,.06);
+            color: var(--primary);
+            transition: all .15s;
         }
-        .nav-admin-btn:hover { opacity: .85; }
+        .nav-btn:hover {
+            background: rgba(99,102,241,.12);
+            border-color: rgba(99,102,241,.35);
+        }
+        .nav-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
 
         /* ── Container ── */
         .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
@@ -110,9 +116,14 @@
             {{ config('app.name') }}
         </a>
         <div class="nav-links">
-            <a href="{{ route('blog.index') }}" class="nav-link {{ request()->routeIs('blog.index') ? 'active' : '' }}">文章</a>
-            <a href="{{ route('admin.dashboard') }}" class="nav-admin-btn">
-                <i class="bi bi-speedometer2 me-1" style="font-size:.75rem"></i>管理后台
+            <a href="{{ route('blog.index') }}" class="nav-btn {{ request()->routeIs('blog.index') ? 'active' : '' }}">
+                <i class="bi bi-journal-text" style="font-size:.75rem"></i>文章
+            </a>
+            <a href="{{ route('minesweeper.page') }}" class="nav-btn {{ request()->routeIs('minesweeper.page') ? 'active' : '' }}">
+                <i class="bi bi-grid-3x3-gap" style="font-size:.75rem"></i>扫雷
+            </a>
+            <a href="{{ route('admin.dashboard') }}" class="nav-btn {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
+                <i class="bi bi-speedometer2" style="font-size:.75rem"></i>管理后台
             </a>
         </div>
     </div>

@@ -45,7 +45,7 @@ class LotteryController extends Controller implements HasMiddleware
     /**
      * 后台 - 新增奖品
      */
-    public function storePrize(Request $request)
+    public function storePrize(Request $request,  Prize $prize)
     {
         $validated = $request->validate([
             'name' => 'required|string|max:100',
@@ -62,7 +62,7 @@ class LotteryController extends Controller implements HasMiddleware
         Prize::create($validated);
 
         // 同步库存到 Redis
-        app(LotteryService::class)->syncStockToRedis();
+        app(LotteryService::class)->syncStockToRedis($prize);
 
         return back()->with('success', '奖品添加成功');
     }
@@ -89,7 +89,7 @@ class LotteryController extends Controller implements HasMiddleware
         $validated['is_active'] = $request->boolean('is_active');
         $prize->update($validated);
 
-        app(LotteryService::class)->syncStockToRedis();
+        app(LotteryService::class)->syncStockToRedis($prize);
 
         return back()->with('success', '奖品更新成功');
     }
@@ -100,7 +100,7 @@ class LotteryController extends Controller implements HasMiddleware
     public function destroyPrize(Prize $prize)
     {
         $prize->delete();
-        app(LotteryService::class)->syncStockToRedis();
+        app(LotteryService::class)->syncStockToRedis($prize);
 
         return back()->with('success', '奖品已删除');
     }
@@ -108,9 +108,9 @@ class LotteryController extends Controller implements HasMiddleware
     /**
      * 后台 - 同步库存到 Redis
      */
-    public function syncStock()
+    public function syncStock(Prize $prize)
     {
-        app(LotteryService::class)->syncStockToRedis();
+        app(LotteryService::class)->syncStockToRedis($prize);
         return back()->with('success', 'Redis 库存已同步');
     }
 
